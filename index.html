@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚨 URGENTE: Leia Isso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#1a0b2e;
+    --bg-card:#2d1b4e;
+    --bg-card-2:#3a2361;
+    --pink:#ff3e9a;
+    --pink-dark:#b8206b;
+    --yellow:#ffd23f;
+    --yellow-dark:#c99f16;
+    --cream:#fff6f0;
+    --muted:#c9b8e0;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-deep);
+    color:var(--cream);
+    font-family:'Quicksand',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  h1,h2{font-family:'Baloo 2',cursive;margin:0;line-height:1.1;}
+  p{line-height:1.6;}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.75rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--yellow);
+    margin:0 0 .6rem;
+  }
+
+  .ticker-wrap{
+    position:sticky;top:0;z-index:50;
+    background:var(--yellow);
+    color:var(--bg-deep);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:10px 0;
+    border-bottom:3px solid var(--pink);
+  }
+  .ticker{
+    display:inline-block;
+    padding-left:100%;
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:.85rem;
+    animation:scroll-left 20s linear infinite;
+  }
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .heart{
+    position:absolute;bottom:-10vh;
+    animation-name:float-up;animation-timing-function:linear;animation-iteration-count:infinite;
+    opacity:.85;
+  }
+  @keyframes float-up{
+    to{transform:translateY(-115vh) rotate(25deg);opacity:0;}
+  }
+
+  main{position:relative;z-index:2;}
+  section{
+    max-width:640px;
+    margin:0 auto;
+    padding:80px 24px;
+    text-align:center;
+  }
+
+  .hero{padding-top:90px;}
+  .hero h1{
+    font-size:clamp(2.2rem,7vw,3.4rem);
+    font-weight:800;
+  }
+  .hero h1 .highlight{
+    color:var(--pink);
+    text-shadow:0 0 24px rgba(255,62,154,.5);
+  }
+  .subhead{
+    color:var(--muted);
+    font-size:1.1rem;
+    margin:16px 0 36px;
+  }
+
+  .btn-primary{
+    background:var(--pink);
+    color:var(--cream);
+    border:none;
+    padding:15px 34px;
+    border-radius:999px;
+    font-family:'Baloo 2',cursive;
+    font-weight:700;
+    font-size:1.05rem;
+    cursor:pointer;
+    box-shadow:0 6px 0 var(--pink-dark);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--pink-dark);}
+  .btn-primary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;}
+
+  .cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    text-align:left;
+    margin-top:32px;
+  }
+  @media(max-width:520px){.cards{grid-template-columns:1fr;}}
+  .card{
+    background:var(--bg-card);
+    border-left:4px solid var(--pink);
+    border-radius:16px;
+    padding:20px;
+  }
+  .card:nth-child(even){border-left-color:var(--yellow);}
+  .tag{
+    display:inline-block;
+    font-family:'Space Mono',monospace;
+    font-size:.65rem;
+    letter-spacing:.08em;
+    background:var(--yellow);
+    color:var(--bg-deep);
+    padding:3px 9px;
+    border-radius:999px;
+    margin-bottom:10px;
+    font-weight:700;
+  }
+  .card p{margin:0;color:var(--cream);font-size:.95rem;}
+
+  .counter-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:32px;
+  }
+  @media(max-width:480px){.counter-grid{grid-template-columns:repeat(2,1fr);}}
+  .counter-grid div{
+    background:var(--bg-card-2);
+    border-radius:16px;
+    padding:18px 8px;
+  }
+  .counter-grid span{
+    display:block;
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:1.8rem;
+    color:var(--yellow);
+  }
+  .counter-grid label{
+    font-size:.7rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .secret-message{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height .6s ease, opacity .6s ease, margin .6s ease;
+    background:var(--bg-card);
+    border-radius:16px;
+    margin-top:0;
+  }
+  .secret-message.open{
+    max-height:600px;
+    opacity:1;
+    margin-top:28px;
+    padding:24px;
+  }
+  .secret-message p{margin:0;font-size:1.05rem;}
+
+  footer{
+    text-align:center;
+    padding:40px 24px 60px;
+    color:var(--muted);
+    font-size:.85rem;
+  }
+
+  .confetti-piece{
+    position:fixed;
+    width:8px;height:8px;
+    border-radius:2px;
+    pointer-events:none;
+    z-index:100;
+    animation-name:confetti-fly;
+    animation-timing-function:ease-out;
+    animation-fill-mode:forwards;
+  }
+  @keyframes confetti-fly{
+    to{transform:translate(var(--tx),var(--ty)) rotate(720deg);opacity:0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ticker{animation:none;}
+    .heart{display:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="ticker-wrap">
+    <div class="ticker" id="tickerContent"></div>
+  </div>
+
+  <div class="hearts" id="heartsLayer" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Boletim especial</p>
+      <h1>Ei, <span class="highlight js-nome">Nome</span>! 🚨</h1>
+      <p class="subhead">Isso aqui é sério. (Mais ou menos.)</p>
+      <button class="btn-primary" onclick="document.getElementById('provas').scrollIntoView({behavior:'smooth'})">Ver as provas</button>
+    </section>
+
+    <section class="proof" id="provas">
+      <p class="eyebrow">Caso nº 002</p>
+      <h2>Provas irrefutáveis</h2>
+      <div class="cards">
+        <div class="card"><span class="tag">Prova A</span><p>Aguenta meus memes ruins sem reclamar (quase sempre).</p></div>
+        <div class="card"><span class="tag">Prova B</span><p>Tem a risada mais gostosa de se ouvir.</p></div>
+        <div class="card"><span class="tag">Prova C</span><p>Deixa qualquer dia ruim ficar mais leve.</p></div>
+        <div class="card"><span class="tag">Prova D</span><p>É, oficialmente, minha pessoa favorita.</p></div>
+      </div>
+    </section>
+
+    <section class="counter">
+      <p class="eyebrow">Cronômetro oficial</p>
+      <h2>Juntos há</h2>
+      <div class="counter-grid">
+        <div><span id="days">0</span><label>dias</label></div>
+        <div><span id="hours">00</span><label>horas</label></div>
+        <div><span id="mins">00</span><label>min</label></div>
+        <div><span id="secs">00</span><label>seg</label></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <p class="eyebrow">Última chamada</p>
+      <h2>Tem uma mensagem secreta aqui</h2>
+      <button class="btn-primary" id="revealBtn">Abrir mensagem</button>
+      <div class="secret-message" id="secretMessage">
+        <p id="secretText"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>feito com 💜 (e um pouco de exagero) por <span class="js-autor">Alguém que gosta muito de você</span></p>
+  </footer>
+
+<script>
+  const CONFIG = {
+    nomeDela: 'Nicoly',
+    dataInicio: '2024-08-23T00:00:00',
+    mensagemSecreta: 'Só queria dizer que você faz meus dias muito melhores. Se eu cheguei até aqui pra te contar isso de um jeito tão exagerado, imagina o tanto que eu gosto de você.',
+    autor: 'Alguém que gosta muito de você'
+  };
+
+  document.querySelectorAll('.js-nome').forEach(el => el.textContent = CONFIG.nomeDela);
+  document.querySelector('.js-autor').textContent = CONFIG.autor;
+  document.getElementById('secretText').textContent = CONFIG.mensagemSecreta;
+
+  const tickerText = `🚨 BOLETIM ESPECIAL 🚨 &nbsp; ATENÇÃO, ${CONFIG.nomeDela.toUpperCase()}! ISSO AQUI É OFICIAL 🚨 &nbsp; CONTINUE ROLANDO PRA VER AS PROVAS 🚨 &nbsp; `;
+  document.getElementById('tickerContent').innerHTML = tickerText.repeat(2);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReducedMotion){
+    const layer = document.getElementById('heartsLayer');
+    const emojis = ['💜','💗','✨','💌'];
+    for(let i=0;i<16;i++){
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left = Math.random()*100 + '%';
+      h.style.fontSize = (1 + Math.random()*1.2) + 'rem';
+      h.style.animationDuration = (8 + Math.random()*10) + 's';
+      h.style.animationDelay = (Math.random()*12) + 's';
+      layer.appendChild(h);
+    }
+  }
+
+  function updateCounter(){
+    const start = new Date(CONFIG.dataInicio);
+    const now = new Date();
+    let diff = Math.max(0, now - start);
+    const days = Math.floor(diff/86400000); diff -= days*86400000;
+    const hours = Math.floor(diff/3600000); diff -= hours*3600000;
+    const mins = Math.floor(diff/60000); diff -= mins*60000;
+    const secs = Math.floor(diff/1000);
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  function burstConfetti(x, y){
+    const colors = ['#ff3e9a', '#ffd23f', '#fff6f0', '#c9b8e0'];
+    for(let i=0;i<36;i++){
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      const angle = Math.random()*Math.PI*2;
+      const dist = 80 + Math.random()*120;
+      el.style.setProperty('--tx', (Math.cos(angle)*dist)+'px');
+      el.style.setProperty('--ty', (Math.sin(angle)*dist - 40)+'px');
+      el.style.left = x+'px';
+      el.style.top = y+'px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.animationDuration = (0.8 + Math.random()*0.6)+'s';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1600);
+    }
+  }
+
+  const revealBtn = document.getElementById('revealBtn');
+  revealBtn.addEventListener('click', (e) => {
+    const rect = e.target.getBoundingClientRect();
+    if(!prefersReducedMotion){
+      burstConfetti(rect.left + rect.width/2, rect.top + rect.height/2);
+    }
+    document.getElementById('secretMessage').classList.add('open');
+    revealBtn.style.display = 'none';
+    document.getElementById('secretMessage').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
